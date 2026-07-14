@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Princess 💖</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffd6e7, #ffc2da, #ffeaf4);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Kartu Utama */
+        .card {
+            width: 90%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 35px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            animation: fade 1.5s ease-out;
+            z-index: 2; /* Agar kartu berada di depan efek hati */
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 40px;
+            color: #ff4d88;
+        }
+
+        h2 {
+            margin: 10px 0;
+            color: #ff6b9a;
+            font-size: 22px;
+        }
+
+        p {
+            margin-top: 15px;
+            line-height: 1.6;
+            color: #555;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 14px 30px;
+            background: #ff4d88;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 136, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: #e03d75;
+        }
+
+        /* Pop-up Pesan Rahasia */
+        #popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10; /* Agar pop-up muncul paling depan */
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            width: 85%;
+            max-width: 350px;
+            text-align: center;
+            animation: fade 0.5s ease-out;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .box h2 {
+            color: #ff4d88;
+        }
+
+        .box p {
+            margin-top: 15px;
+        }
+
+        /* Efek Hati Berjatuhan */
+        .heart {
+            position: absolute;
+            top: -50px;
+            animation: fall linear forwards;
+            z-index: 1; /* Di belakang kartu utama */
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🎂 Happy Birthday</h1>
+        <h2>Princess nya akuu 🩷</h2>
+        <p>
+            Selamat ulang tahun yaaa kesayangan nyaa akuuu! 😍🌸💕🥳💋💖<br><br>
+            Semoga di usia yang baruu inii kamuu selalu sehat, bahagia, panjang umur, dan semua doa serta impian kamuu satu per satu menjadi kenyataan yaaa🫶.<br><br>
+            Tiamaacii yaaa sayanggg udaaa hadir dan buatt hidup akuuu lebih berwarna🥰🫶. harapan akuu kedepannya semoga akuu bisaa terus dampingi kamuu disetiap ulang tahun kamuu🥺🫶<br><br>
+            Tetap jadi perempuan yang baik, manis, lucu, dan selalu tersenyum yang akuu kenal yaaa sayanggg. 🥰🤍<br><br>
+            Akuu bakalan selalu doa in yang terbaik buatt kamuu.😍🫶<br><br>
+            Alapyuuuu kesayangan nyaa akuu.😍💖
+        </p>
+        <button onclick="bukaHadiah()">🎁 Buka Hadiah</button>
+    </div>
+
+    <div id="popup">
+        <div class="box">
+            <h2>💌 Pesan Spesial</h2>
+            <p>
+                Kalau suatu saatt nantii kamuu bertanya apaa hadiah terbaik yang pernaa akuu miliki...<br><br>
+                Jawabannya tetap samaa.<br>
+                <b>Kamuu sayangg🥺.</b> ❤️<br><br>
+                Terima kasih sudaa menjadi bagian terindah dalam hidup nyaa akuuu.🫶<br><br>
+                Happy Birthday, Princess-ku.<br>
+                I Love You Forever Sayangg💋🥰😍
+            </p>
+            <button onclick="tutup()">💕 Peluk Virtual</button>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menampilkan pop-up
+        function bukaHadiah() {
+            document.getElementById("popup").style.display = "flex";
+        }
+
+        // Fungsi untuk menutup pop-up
+        function tutup() {
+            document.getElementById("popup").style.display = "none";
+        }
+
+        // Efek Hati dan Bunga Berjatuhan secara otomatis
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            // Variasi emoji yang jatuh
+            heart.innerHTML = ["💖", "💕", "🌸", "🩷", "💗"][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (18 + Math.random() * 20) + "px";
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s"; // Kecepatan jatuh acak
+            
+            document.body.appendChild(heart);
+
+            // Hapus elemen setelah animasi selesai agar web tidak lemot
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }, 300);
+    </script>
+
+</body>
+</html>
